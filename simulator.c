@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <limits.h>
 
 #include "simulator.h"
 
@@ -28,10 +29,21 @@ Process *sim_select(Simulator *sim)
 /* Feedback with q=2 gives level i a quantum of 2^i; otherwise it is q. */
 static int time_slice(const Simulator *sim, const Process *process)
 {
-    if (sim->policy == FB && sim->quantum == 2)
-        return 1 << process->level;
+    if (sim->policy == FB && sim->quantum == 2) {
+        int slice = 1;
+        
+        for (int level = 0; level < process->level; level++)
+        { 
+                if (slice > INT_MAX / 2)
+                    return INT_MAX;
+                slice *= 2;
+        }
+        return slice;
+
+    } 
     return sim->quantum;
 }
+
 
 static bool should_preempt(const Simulator *sim, const Process *process)
 {
@@ -83,7 +95,7 @@ static void release_cpu(Simulator *sim)
         process->io_left = process->io_bursts[process->next_io++].length;
         queue_push(&sim->io, process);
     } else if (should_preempt(sim, process)) {
-        if (sim->policy == FB && sim->ready.length > 0)
+        if (sim->policy == FB)
             process->level++;  /* only demoted if others are waiting */
         queue_push(&sim->ready, process);
     } else {
