@@ -2,24 +2,24 @@
 #define PROCESS_H
 
 typedef struct {
-    int at;      /* CPU cycles the process has run when the burst starts */
-    int length;  /* cycles the burst takes */
+    int at;      // CPU cycles the process has run when the burst starts 
+    int length;  // cycles the burst takes 
 } IoBurst;
 
 typedef struct {
     char *name;
     int arrival;
-    int service;       /* initial service time, kept for output */
+    int service;       // initial service time, kept for output 
     IoBurst *io_bursts;
     int io_count;
-    int next_io;       /* index of the next burst to perform */
-    int remaining;     /* remaining service time */
-    int io_left;       /* cycles left in the current I/O burst */
-    int wait;          /* cycles spent in the ready queue */
+    int next_io;       // index of the next burst to perform 
+    int remaining;     // remaining service time 
+    int io_left;       // cycles left in the current I/O burst 
+    int wait;          // cycles spent in the ready queue 
     int start;
     int finish;
-    int level;         /* feedback queue level */
-    int slice_used;    /* cycles used in the current quantum */
+    int level;         // feedback queue level 
+    int slice_used;    // cycles used in the current quantum 
 } Process;
 
 static inline int executed(const Process *p)

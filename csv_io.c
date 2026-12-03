@@ -4,8 +4,7 @@
 
 #include "csv_io.h"
 
-/* A line starting with " is a process; a line starting with , is an I/O
- * burst for the process before it. */
+//read input .csv file
 Process *read_processes(const char *path, int *count)
 {
     FILE *file = fopen(path, "r");
@@ -32,6 +31,7 @@ Process *read_processes(const char *path, int *count)
     return processes;
 }
 
+//iterate through the finished queue
 void write_results(const char *path, const Queue *finished)
 {
     FILE *file = fopen(path, "w");
